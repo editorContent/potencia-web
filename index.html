@@ -164,6 +164,22 @@
 
   /* Contacto */
   .contacto-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+  .contacto-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+  .form-consulta { background: #fff; border: 1px solid var(--arena); border-radius: 16px; padding: 34px 32px; display: grid; gap: 16px; }
+  .form-consulta h3 { color: var(--chocolate); font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 1.5rem; margin-bottom: 4px; }
+  .form-consulta label { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--chocolate); }
+  .form-consulta .opcional { font-weight: 400; color: var(--gris); }
+  .form-consulta input, .form-consulta select, .form-consulta textarea { font: inherit; font-size: 1rem; font-weight: 400; color: var(--texto); background: var(--crema); border: 1px solid var(--arena); border-radius: 10px; padding: 12px 14px; width: 100%; }
+  .form-consulta textarea { resize: vertical; min-height: 120px; }
+  .form-consulta input:focus, .form-consulta select:focus, .form-consulta textarea:focus { outline: none; border-color: var(--terracota); background: #fff; box-shadow: 0 0 0 3px rgba(155,123,107,.18); }
+  .form-consulta .btn { justify-self: start; cursor: pointer; font-family: inherit; }
+  .form-consulta .btn[disabled] { opacity: .6; cursor: wait; }
+  .campos-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .campo-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form-estado { font-size: .95rem; line-height: 1.5; }
+  .form-estado:empty { display: none; }
+  .form-estado.ok { background: var(--crema); border-left: 4px solid var(--terracota); padding: 12px 16px; border-radius: 6px; color: var(--chocolate); font-weight: 500; }
+  .form-estado.error { color: #8a2f1d; }
   .mail-caja { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: #fff; border: 1px solid var(--arena); border-radius: 14px; padding: 16px 22px; margin-top: 22px; }
   .mail-caja .mail-etiqueta { font-size: .8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--terracota); width: 100%; }
   .mail-caja a.mail-dir { font-size: clamp(.95rem, 4vw, 1.15rem); font-weight: 600; color: var(--chocolate); text-decoration: none; white-space: nowrap; }
@@ -222,6 +238,10 @@
     .logos img.alto { max-height: 64px; }
     .tres .foto { aspect-ratio: 4/3.4; }
     .mail-caja { display: flex; padding: 16px 18px; }
+    .contacto-grid { grid-template-columns: 1fr; gap: 36px; }
+    .campos-dos { grid-template-columns: 1fr; }
+    .form-consulta { padding: 26px 20px; }
+    .form-consulta .btn { justify-self: stretch; }
   }
   @media (min-width: 761px) { .hero-foto { display: none; } }
 </style>
@@ -345,7 +365,7 @@
       </div>
       <div class="reserva">
         <p>Reservá tu lugar y te avisamos antes del lanzamiento.</p>
-        <a class="btn lleno" href="mailto:hola@potenciatucomunicacion.com?subject=Reserva%20Capacitaciones%202027&body=Hola%20Mara%2C%20quiero%20reservar%20un%20lugar%20para%20mi%20equipo%20en%20las%20capacitaciones%202027.%0A%0AEmpresa%3A%0ACantidad%20de%20personas%3A%0ACapacitaci%C3%B3n%20que%20me%20interesa%3A%0A">Reservá un lugar para tu equipo</a>
+        <a class="btn lleno" href="#contacto" data-motivo="Reserva Capacitaciones 2027" data-mensaje="Hola Mara, quiero reservar un lugar para mi equipo en las capacitaciones 2027. Cantidad de personas: … Capacitación que me interesa: …">Reservá un lugar para tu equipo</a>
         <p class="mail-nota">O escribinos a <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a></p>
       </div>
     </div>
@@ -443,7 +463,7 @@
           <h3>Pack Liderazgo</h3>
           <p>Desarrollo de habilidades de comunicación en cuatro módulos: autodiagnóstico de estilo de comunicación, feedback sin fricción, conversaciones difíciles y comunicación bajo presión.</p>
           <div class="estado">Próximamente · Versión 2027 actualizada</div>
-          <a class="btn borde" href="mailto:hola@potenciatucomunicacion.com?subject=Avisame%3A%20Pack%20Liderazgo%202027">Quiero que me avisen</a>
+          <a class="btn borde" href="#contacto" data-motivo="Pack Liderazgo (avisarme)" data-mensaje="Hola Mara, quiero que me avisen cuando esté disponible el Pack Liderazgo 2027.">Quiero que me avisen</a>
         </article>
 
         <article class="programa">
@@ -451,7 +471,7 @@
           <h3>Plan 41 Días</h3>
           <p>Basado en el Método Géminis, en tres bloques: diagnóstico, romper patrones y construir nuevos patrones.</p>
           <div class="estado">Próximamente · Versión 2027 actualizada</div>
-          <a class="btn borde" href="mailto:hola@potenciatucomunicacion.com?subject=Avisame%3A%20Plan%2041%20D%C3%ADas%202027">Quiero que me avisen</a>
+          <a class="btn borde" href="#contacto" data-motivo="Plan 41 Días (avisarme)" data-mensaje="Hola Mara, quiero que me avisen cuando esté disponible el Plan 41 Días 2027.">Quiero que me avisen</a>
         </article>
 
         <article class="programa">
@@ -459,8 +479,8 @@
           <h3>Entrená tu mente, eliminá excusas</h3>
           <p>Mini programa de 7 días para pasar de la intención a la acción.</p>
           <div class="precio">USD 5</div>
-          <!-- TODO: reemplazar el mailto por el link de pago automático (Mercado Pago, Hotmart, etc.) -->
-          <a class="btn lleno" href="mailto:hola@potenciatucomunicacion.com?subject=Quiero%20el%20programa%20de%207%20d%C3%ADas">Lo quiero</a>
+          <!-- TODO: reemplazar el link al formulario por el link de pago automático (Mercado Pago, Hotmart, etc.) -->
+          <a class="btn lleno" href="#contacto" data-motivo="Programa 7 días (USD 5)" data-mensaje="Hola Mara, quiero el programa de 7 días «Entrená tu mente, eliminá excusas».">Lo quiero</a>
         </article>
 
       </div>
@@ -497,8 +517,10 @@
   <!-- CONTACTO -->
   <section class="crema" id="contacto">
     <div class="wrap">
+      <div class="contacto-grid">
+      <div class="contacto-info">
       <h2>Contacto</h2>
-      <p>Escribinos tu consulta o seguinos en redes.</p>
+      <p>Dejanos tu consulta y te respondemos a la brevedad. También podés escribirnos directo o seguirnos en redes.</p>
       <div class="mail-caja">
         <span class="mail-etiqueta">Escribinos a</span>
         <a class="mail-dir" href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>
@@ -511,6 +533,42 @@
         <a class="btn lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
         <a class="btn borde" href="https://www.instagram.com/potenciatucomunicacio" target="_blank" rel="noopener">Instagram</a>
         <a class="btn borde" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      </div>
+
+      <!-- Formulario: lo envía FormSubmit (formsubmit.co) y llega a hola@potenciatucomunicacion.com.
+           La PRIMERA vez que alguien lo use, FormSubmit manda un mail de activación a esa casilla: hay que confirmarlo una sola vez. -->
+      <form class="form-consulta" id="form-consulta" action="https://formsubmit.co/hola@potenciatucomunicacion.com" method="POST">
+        <h3>Escribinos tu consulta</h3>
+        <input type="hidden" name="_subject" value="Nueva consulta desde potenciatucomunicacion.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://potenciatucomunicacion.com/#gracias">
+        <input type="text" name="_honey" class="campo-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="campos-dos">
+          <label>Nombre y apellido<input type="text" name="Nombre" required autocomplete="name"></label>
+          <label>Tu mail<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <div class="campos-dos">
+          <label><span>Empresa <span class="opcional">(opcional)</span></span><input type="text" name="Empresa" autocomplete="organization"></label>
+          <label><span>Teléfono <span class="opcional">(opcional)</span></span><input type="tel" name="Teléfono" autocomplete="tel"></label>
+        </div>
+        <label>¿Sobre qué querés consultar?
+          <select name="Motivo" id="motivo" required>
+            <option value="">Elegí una opción</option>
+            <option>Capacitación para mi empresa</option>
+            <option>Charla o taller</option>
+            <option>Mentoría</option>
+            <option>Reserva Capacitaciones 2027</option>
+            <option>Pack Liderazgo (avisarme)</option>
+            <option>Plan 41 Días (avisarme)</option>
+            <option>Programa 7 días (USD 5)</option>
+            <option>Otra consulta</option>
+          </select>
+        </label>
+        <label>Mensaje<textarea name="Mensaje" rows="5" required placeholder="Contanos un poco sobre tu equipo o lo que necesitás"></textarea></label>
+        <button type="submit" class="btn lleno">Enviar consulta</button>
+        <p class="form-estado" role="status" aria-live="polite"></p>
+      </form>
       </div>
     </div>
   </section>
@@ -583,6 +641,52 @@
           mostrar('Si no se abrió tu correo, escribinos a <strong>' + MAIL + '</strong>' + (ok ? '<br>(ya copiamos la dirección para que la pegues)' : ''));
         });
       });
+    });
+  })();
+
+  // Formulario de consulta
+  (function () {
+    var form = document.getElementById('form-consulta');
+    var motivo = document.getElementById('motivo');
+    var mensaje = form.querySelector('textarea[name="Mensaje"]');
+    var estado = form.querySelector('.form-estado');
+    var boton = form.querySelector('button[type="submit"]');
+
+    // Los botones de reserva / avisos / compra llevan al formulario con el motivo ya elegido
+    document.querySelectorAll('a[data-motivo]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        motivo.value = a.getAttribute('data-motivo');
+        if (!mensaje.value.trim()) mensaje.value = a.getAttribute('data-mensaje') || '';
+        setTimeout(function () { form.querySelector('input[name="Nombre"]').focus({ preventScroll: true }); }, 600);
+      });
+    });
+
+    // Vuelta desde el envío clásico (sin JavaScript moderno)
+    if (location.hash === '#gracias') {
+      estado.className = 'form-estado ok';
+      estado.textContent = '¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.';
+      document.getElementById('contacto').scrollIntoView();
+    }
+
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return; // envío clásico
+      e.preventDefault();
+      boton.disabled = true; boton.textContent = 'Enviando…';
+      estado.className = 'form-estado'; estado.textContent = '';
+      var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+      fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.d.success) === 'false') throw new Error(res.d.message || 'error');
+          form.reset();
+          estado.className = 'form-estado ok';
+          estado.textContent = '¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.';
+        })
+        .catch(function () {
+          estado.className = 'form-estado error';
+          estado.innerHTML = 'No pudimos enviar tu consulta. Probá de nuevo o escribinos a <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>.';
+        })
+        .then(function () { boton.disabled = false; boton.textContent = 'Enviar consulta'; });
     });
   })();
 </script>
