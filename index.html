@@ -150,7 +150,10 @@
 
   /* Fundadora */
   .fundadora p { margin-bottom: 14px; font-size: 1.02rem; }
-  .fundadora .foto { aspect-ratio: 1/1.15; border-radius: 4px; }
+  .fundadora .dos-col { grid-template-columns: 1.25fr .85fr; gap: 64px; }
+  .fundadora .foto { aspect-ratio: 4/5; border-radius: 4px; max-width: 420px; justify-self: end; width: 100%; position: relative; overflow: visible; background: none; }
+  .fundadora .foto img { border-radius: 4px; position: relative; z-index: 1; }
+  .fundadora .foto::after { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--arena); border-radius: 4px; opacity: .6; }
   .fundadora .saludo { font-size: 1.4rem; margin-bottom: 16px; }
   .fundadora .botones { margin-top: 26px; }
 
@@ -187,7 +190,9 @@
     body { font-size: 18px; }
     section { padding: 60px 0; }
     .brand img { height: 36px; }
-    .dos-col { grid-template-columns: 1fr; gap: 28px; }
+    .dos-col, .fundadora .dos-col { grid-template-columns: 1fr; gap: 28px; }
+    .fundadora .foto { justify-self: start; max-width: 300px; margin-bottom: 26px; order: -1; }
+    .fundadora .foto::after { inset: 12px -12px -12px 12px; }
     /* En el celular se ve la foto de Mara arriba y el texto abajo */
     .hero { min-height: 0; padding: 0; display: block; background: var(--chocolate); }
     .hero::before { display: none; }
@@ -464,7 +469,7 @@
           <a class="link-flecha" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">Conoceme en LinkedIn →</a>
         </div>
       </div>
-      <div class="foto"><img src="images/mara.jpg" alt="Mara Benítez" onerror="this.style.display='none'"></div>
+      <div class="foto"><img src="images/mara.jpg" alt="Mara Benítez, fundadora de Potencia tu Comunicación" width="860" height="1075" loading="lazy"></div>
     </div>
   </section>
 
