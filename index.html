@@ -683,10 +683,14 @@
           estado.textContent = '¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.';
         })
         .catch(function () {
+          // Si el envío en segundo plano falla, lo mandamos de la forma clásica:
+          // la persona pasa un momento por la página de FormSubmit y vuelve a la web con el mensaje de gracias.
+          try { HTMLFormElement.prototype.submit.call(form); return; } catch (err) {}
           estado.className = 'form-estado error';
           estado.innerHTML = 'No pudimos enviar tu consulta. Probá de nuevo o escribinos a <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>.';
+          boton.disabled = false; boton.textContent = 'Enviar consulta';
         })
-        .then(function () { boton.disabled = false; boton.textContent = 'Enviar consulta'; });
+        .then(function () { if (!boton.disabled) return; boton.disabled = false; boton.textContent = 'Enviar consulta'; });
     });
   })();
 </script>
