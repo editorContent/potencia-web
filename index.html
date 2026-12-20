@@ -164,6 +164,17 @@
 
   /* Contacto */
   .contacto-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+  .mail-caja { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: #fff; border: 1px solid var(--arena); border-radius: 14px; padding: 16px 22px; margin-top: 22px; }
+  .mail-caja .mail-etiqueta { font-size: .8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--terracota); width: 100%; }
+  .mail-caja a.mail-dir { font-size: clamp(.95rem, 4vw, 1.15rem); font-weight: 600; color: var(--chocolate); text-decoration: none; white-space: nowrap; }
+  .mail-caja a.mail-dir:hover { text-decoration: underline; }
+  .btn-copiar { font: inherit; font-size: .85rem; font-weight: 600; color: var(--chocolate); background: var(--crema); border: 1px solid var(--arena); border-radius: 30px; padding: 6px 16px; cursor: pointer; }
+  .btn-copiar:hover { background: var(--arena); }
+  .mail-nota { font-size: .85rem; color: var(--gris); margin-top: 12px; }
+  .mail-nota a { color: var(--chocolate); font-weight: 600; }
+  .aviso-mail { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--chocolate); color: var(--crema); padding: 14px 22px; border-radius: 12px; font-size: .92rem; line-height: 1.5; max-width: calc(100% - 32px); box-shadow: 0 6px 24px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 50; text-align: center; }
+  .aviso-mail.visible { opacity: 1; transform: translate(-50%, 0); }
+  .aviso-mail strong { color: #fff; }
 
   footer { background: #4A342A; color: var(--crema); text-align: center; padding: 44px 24px 30px; font-size: .95rem; }
   footer .logo-pie { height: 64px; width: auto; margin: 0 auto 10px; }
@@ -210,6 +221,7 @@
     .logos img { max-width: 130px; max-height: 52px; }
     .logos img.alto { max-height: 64px; }
     .tres .foto { aspect-ratio: 4/3.4; }
+    .mail-caja { display: flex; padding: 16px 18px; }
   }
   @media (min-width: 761px) { .hero-foto { display: none; } }
 </style>
@@ -334,6 +346,7 @@
       <div class="reserva">
         <p>Reservá tu lugar y te avisamos antes del lanzamiento.</p>
         <a class="btn lleno" href="mailto:hola@potenciatucomunicacion.com?subject=Reserva%20Capacitaciones%202027&body=Hola%20Mara%2C%20quiero%20reservar%20un%20lugar%20para%20mi%20equipo%20en%20las%20capacitaciones%202027.%0A%0AEmpresa%3A%0ACantidad%20de%20personas%3A%0ACapacitaci%C3%B3n%20que%20me%20interesa%3A%0A">Reservá un lugar para tu equipo</a>
+        <p class="mail-nota">O escribinos a <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a></p>
       </div>
     </div>
   </section>
@@ -485,13 +498,17 @@
   <section class="crema" id="contacto">
     <div class="wrap">
       <h2>Contacto</h2>
-      <p>Escribinos o seguinos en redes.</p>
+      <p>Escribinos tu consulta o seguinos en redes.</p>
+      <div class="mail-caja">
+        <span class="mail-etiqueta">Escribinos a</span>
+        <a class="mail-dir" href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>
+        <button type="button" class="btn-copiar" data-copiar="hola@potenciatucomunicacion.com">Copiar mail</button>
+      </div>
       <div class="contacto-links">
         <!-- TODO: cuando esté el número nuevo de WhatsApp Business, agregar:
              <a class="btn lleno" href="https://wa.me/NUMERO" target="_blank" rel="noopener">WhatsApp</a>
              (NUMERO = código de país + número, sin + ni espacios) -->
         <a class="btn lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
-        <a class="btn borde" href="mailto:hola@potenciatucomunicacion.com">Email</a>
         <a class="btn borde" href="https://www.instagram.com/potenciatucomunicacio" target="_blank" rel="noopener">Instagram</a>
         <a class="btn borde" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -505,7 +522,7 @@
   <p class="lema">Recordá que todo comunica</p>
   <div class="pie-links">
     <a href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
-    <a href="mailto:hola@potenciatucomunicacion.com">Email</a>
+    <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>
     <a href="https://www.instagram.com/potenciatucomunicacio" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">LinkedIn</a>
   </div>
@@ -526,6 +543,45 @@
       a.addEventListener('click', function () {
         header.classList.remove('abierto');
         boton.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+
+  // Si el dispositivo no tiene una app de correo configurada, el link mailto puede no abrir nada.
+  // Por eso, al tocar cualquier link de mail copiamos la dirección y mostramos un aviso con el mail escrito.
+  (function () {
+    var MAIL = 'hola@potenciatucomunicacion.com';
+    var aviso = document.createElement('div');
+    aviso.className = 'aviso-mail'; aviso.setAttribute('role', 'status');
+    document.body.appendChild(aviso);
+    var t;
+    function mostrar(html) {
+      aviso.innerHTML = html; aviso.classList.add('visible');
+      clearTimeout(t); t = setTimeout(function () { aviso.classList.remove('visible'); }, 6000);
+    }
+    function copiar(texto, listo) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(function () { listo(true); }, function () { listo(false); });
+      } else {
+        var ta = document.createElement('textarea'); ta.value = texto; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); listo(ok);
+      }
+    }
+    document.querySelectorAll('.btn-copiar').forEach(function (b) {
+      b.addEventListener('click', function () {
+        copiar(b.getAttribute('data-copiar'), function (ok) {
+          b.textContent = ok ? '¡Copiado!' : 'Mantené apretado el mail para copiarlo';
+          setTimeout(function () { b.textContent = 'Copiar mail'; }, 2500);
+        });
+      });
+    });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        copiar(MAIL, function (ok) {
+          mostrar('Si no se abrió tu correo, escribinos a <strong>' + MAIL + '</strong>' + (ok ? '<br>(ya copiamos la dirección para que la pegues)' : ''));
+        });
       });
     });
   })();
