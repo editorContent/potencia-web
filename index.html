@@ -4,10 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Potencia tu Comunicación | Mara Benítez</title>
-<meta name="description" content="Mejoramos la comunicación interna de equipos. Capacitaciones, charlas, talleres, mentorías y programas online.">
+<meta name="description" content="Equipos que se comunican mejor, rinden mejor. Capacitaciones, charlas, talleres y mentorías en comunicación interna, liderazgo e Inteligencia Emocional Corporativa con el Método Géminis.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="theme-color" content="#5A4032">
+<!-- Vista previa al compartir el link (WhatsApp, LinkedIn, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://potenciatucomunicacion.com/">
+<meta property="og:title" content="Potencia tu Comunicación | Mara Benítez">
+<meta property="og:description" content="Equipos que se comunican mejor, rinden mejor. Bajamos la rotación y el estrés laboral con el Método Géminis.">
+<meta property="og:image" content="https://potenciatucomunicacion.com/images/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --terracota: #9B7B6B;
@@ -20,7 +30,7 @@
     --fondo-oscuro: #5E4D44;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body { font-family: 'Montserrat', Arial, sans-serif; font-size: 19px; line-height: 1.7; color: var(--texto); background: #fff; }
   img { max-width: 100%; display: block; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
@@ -28,19 +38,12 @@
   h1, h2 { font-family: 'Playfair Display', Georgia, serif; }
   h2 { font-size: 2.2rem; font-weight: 500; margin-bottom: 6px; }
   h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 6px; }
-  .sub { font-size: 1rem; margin-bottom: 28px; }
+  .sub { font-size: 1rem; margin-bottom: 32px; }
+  .antetitulo { display: block; font-size: .8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--terracota); margin-bottom: 10px; }
+  .oscuro .antetitulo { color: var(--arena); }
 
-  /* Secciones claras y oscuras (como en el diseño de Canva) */
-  section { padding: 70px 0; position: relative; }
-
-  /* Logo chico arriba a la derecha de cada sección: crema sobre fondo oscuro, marrón sobre fondo claro */
-  .oscuro:not(#numeros)::before, .claro::before, .crema::before {
-    content: ""; position: absolute; top: 22px; width: 150px; height: 42px;
-    right: max(24px, calc((100% - 1100px) / 2 + 24px));
-    background: no-repeat right center / contain;
-  }
-  .oscuro:not(#numeros)::before { background-image: url('images/logo-claro.png'); }
-  .claro::before, .crema::before { background-image: url('images/logo-marron.png'); }
+  /* Secciones claras y oscuras */
+  section { padding: 84px 0; position: relative; }
   .oscuro { background: var(--fondo-oscuro); color: var(--crema); }
   .oscuro h2, .oscuro h3 { color: #fff; }
   .claro { background: #fff; color: var(--texto); }
@@ -48,117 +51,181 @@
   .crema { background: var(--crema); color: var(--texto); }
   .crema h2, .crema h3 { color: var(--chocolate); }
 
-  /* Imágenes: si todavía no subiste la foto, se ve un bloque de color */
   .foto { background: var(--taupe); overflow: hidden; }
   .foto img { width: 100%; height: 100%; object-fit: cover; }
 
   /* Botones */
-  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 1.05rem; padding: 14px 30px; border-radius: 40px; border: 2px solid currentColor; }
-  .oscuro .btn, .hero .btn { color: #fff; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 1.05rem; padding: 14px 30px; border-radius: 40px; border: 2px solid currentColor; transition: background .2s, color .2s, border-color .2s; }
+  .oscuro .btn, .hero .btn, .cierre .btn { color: #fff; }
   .oscuro .btn:hover, .hero .btn:hover { background: #fff; color: var(--chocolate); }
   .claro .btn.borde, .crema .btn.borde { color: var(--chocolate); }
   .claro .btn.borde:hover, .crema .btn.borde:hover { background: var(--chocolate); color: #fff; }
-  .btn.chico { font-size: .9rem; padding: 8px 26px; margin-top: 32px; letter-spacing: .5px; }
+  .btn.chico { font-size: .95rem; padding: 10px 26px; margin-top: 32px; }
   .btn.lleno { background: var(--chocolate); color: #fff; border-color: var(--chocolate); }
   .btn.lleno:hover { background: var(--terracota); border-color: var(--terracota); color: #fff; }
+  /* Botón principal sobre fondo oscuro: relleno crema */
+  .btn.claro-lleno, .oscuro .btn.claro-lleno, .hero .btn.claro-lleno { background: var(--crema); color: var(--chocolate); border-color: var(--crema); }
+  .btn.claro-lleno:hover, .oscuro .btn.claro-lleno:hover, .hero .btn.claro-lleno:hover { background: var(--arena); border-color: var(--arena); color: var(--chocolate); }
+  .botones { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .link-flecha { color: inherit; font-weight: 600; font-size: .95rem; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .link-flecha:hover { color: var(--terracota); }
+  .oscuro .link-flecha:hover, .hero .link-flecha:hover { color: var(--arena); }
 
   /* Menú */
   header { background: var(--chocolate); position: sticky; top: 0; z-index: 10; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 22px; padding: 12px 24px; max-width: 1100px; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--crema); text-decoration: none; font-weight: 600; letter-spacing: 2px; font-size: 1rem; }
-  .brand img { height: 46px; width: auto; }
-  nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; }
-  nav a.link { color: var(--crema); text-decoration: none; font-weight: 500; font-size: 1rem; }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 12px 24px; max-width: 1180px; margin: 0 auto; }
+  .brand img { height: 44px; width: auto; }
+  nav ul { display: flex; align-items: center; gap: 4px 20px; list-style: none; }
+  nav a.link { color: var(--crema); text-decoration: none; font-weight: 500; font-size: .92rem; white-space: nowrap; }
   nav a.link:hover { color: var(--arena); }
+  nav .btn.nav-cta { font-size: .9rem; padding: 8px 20px; white-space: nowrap; }
+  .menu-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .menu-toggle span { display: block; width: 26px; height: 2px; background: var(--crema); margin: 6px 0; transition: transform .2s, opacity .2s; }
 
   /* Hero */
-  .hero { position: relative; min-height: 560px; display: flex; align-items: center; color: #fff;
+  .hero { position: relative; min-height: 600px; display: flex; align-items: center; color: #fff;
           background: var(--chocolate) center/cover no-repeat; background-image: url('images/hero.jpg'); padding: 60px 0; }
-  .hero::before { content: ""; position: absolute; inset: 0; background: rgba(40,30,25,.45); }
-  .hero .wrap { position: relative; }
-  .hero-caja { background: rgba(90,64,50,.85); padding: 36px 36px 40px; max-width: 520px; }
-  .hero h1 { font-size: 3rem; font-weight: 500; color: #fff; }
-  .hero p { font-size: 1.3rem; margin: 6px 0 26px; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,30,25,.15) 0%, rgba(40,30,25,.55) 55%, rgba(40,30,25,.65) 100%); }
+  .hero .wrap { position: relative; width: 100%; display: flex; justify-content: flex-end; }
+  .hero-caja { background: rgba(90,64,50,.88); padding: 42px 42px 44px; max-width: 560px; }
+  .hero h1 { font-size: 2.9rem; font-weight: 500; color: #fff; }
+  .hero h1 em { font-style: italic; color: var(--arena); }
+  .hero p { font-size: 1.15rem; margin: 14px 0 28px; color: var(--crema); }
 
   /* Qué hacemos */
-  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .dos-col .foto { aspect-ratio: 4/3.2; border-radius: 4px; }
   .que-hacemos h2 { font-size: 2.8rem; }
   .que-hacemos .guion { font-size: 1.4rem; margin-bottom: 20px; }
 
   /* Servicios y alianzas */
   .tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
-  .tres .foto { aspect-ratio: 4/4.6; margin-bottom: 14px; }
-  .tres p { font-size: 1rem; }
+  .tres .foto { aspect-ratio: 4/4.6; margin-bottom: 16px; border-radius: 4px; }
+  .tres p { font-size: 1rem; margin-bottom: 14px; }
 
   /* Cómo implementamos */
   .pasos { display: grid; gap: 26px; }
   .paso { border-left: 4px solid var(--terracota); padding-left: 20px; }
   .paso p { font-size: 1rem; }
 
+  /* Capacitaciones 2027 */
+  .capacitaciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 40px; }
+  .capa { background: #fff; border: 1px solid var(--arena); border-radius: 14px; padding: 26px 22px 24px; display: flex; flex-direction: column; }
+  .capa .num { font-family: 'Playfair Display', Georgia, serif; font-size: 2.2rem; color: var(--terracota); line-height: 1; margin-bottom: 14px; }
+  .capa h3 { font-size: 1.05rem; flex: 1; margin-bottom: 16px; }
+  .capa .pronto { align-self: flex-start; font-size: .75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--chocolate); background: var(--crema); padding: 4px 12px; border-radius: 20px; }
+  .reserva { text-align: center; }
+  .reserva p { font-size: 1rem; margin-bottom: 18px; }
+
   /* Programas */
   .programas { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
   .programa { background: #fff; border: 2px solid var(--arena); border-radius: 14px; padding: 30px; display: flex; flex-direction: column; }
   .programa p { flex: 1; margin-bottom: 20px; font-size: 1.02rem; }
   .etiqueta { display: inline-block; align-self: flex-start; background: var(--arena); color: var(--chocolate); font-weight: 600; font-size: .85rem; padding: 4px 14px; border-radius: 20px; margin-bottom: 12px; }
-  .precio { font-weight: 700; color: var(--chocolate); font-size: 1.2rem; margin-bottom: 6px; }
-  .nota-llamada { color: var(--texto); font-size: 1rem; margin-bottom: 14px; }
+  .precio { font-weight: 700; color: var(--chocolate); font-size: 1.2rem; margin-bottom: 14px; }
+  .estado { font-weight: 600; color: var(--terracota); font-size: .95rem; margin-bottom: 14px; }
 
   /* Números */
+  #numeros { padding: 64px 0; }
   .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 26px; text-align: center; }
-  .numero strong { display: block; font-size: 2.8rem; font-weight: 700; color: #fff; line-height: 1.1; }
-  .numero span { font-size: 1rem; }
+  .numero strong { display: block; font-size: 2.8rem; font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 6px; }
+  .numero span { font-size: 1rem; line-height: 1.5; display: block; }
 
-  /* Testimonios (capturas de mensajes reales) */
-  .testimonios { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; align-items: start; }
-  .testimonios img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.15); }
-  .testimonio { background: #fff; border-radius: 14px; padding: 28px; border-top: 5px solid var(--terracota); }
-  .testimonio p { font-style: italic; margin-bottom: 14px; font-size: 1.02rem; }
-  .testimonio .quien { font-style: normal; font-weight: 600; color: var(--chocolate); font-size: .98rem; }
+  /* Testimonios */
+  .testimonios { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; align-items: stretch; }
+  .testimonio { background: #fff; border-radius: 14px; padding: 66px 30px 28px; border-top: 5px solid var(--terracota); display: flex; flex-direction: column; position: relative; }
+  .testimonio::before { content: "“"; font-family: 'Playfair Display', Georgia, serif; font-size: 4.5rem; line-height: 1; color: var(--arena); position: absolute; top: 18px; left: 28px; }
+  .testimonio p { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.08rem; line-height: 1.6; margin-bottom: 22px; flex: 1; }
+  .testimonio .quien { font-weight: 600; color: var(--chocolate); font-size: .98rem; line-height: 1.4; }
+  .testimonio .cargo { display: block; font-weight: 400; color: var(--gris); font-size: .85rem; margin-top: 2px; }
+  .testimonio .original { font-size: .8rem; color: var(--gris); margin-top: 12px; }
+  .testimonio .original:hover { color: var(--chocolate); }
 
-  /* Alianzas */
-  .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 20px 34px; margin-top: 36px; }
-  .logos img { height: 64px; width: auto; max-width: 220px; object-fit: contain; }
+  /* Clientes y alianzas */
+  .logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 44px 40px; align-items: center; justify-items: center; margin: 10px 0 70px; }
+  .logos img { max-height: 62px; max-width: 160px; width: auto; height: auto; object-fit: contain; opacity: .9; transition: opacity .2s; }
+  .logos img.alto { max-height: 78px; }
+  .logos img:hover { opacity: 1; }
+  .alianzas-titulo { font-size: 1.6rem; margin-bottom: 26px; }
 
   /* Fundadora */
   .fundadora p { margin-bottom: 14px; font-size: 1.02rem; }
   .fundadora .foto { aspect-ratio: 1/1.15; border-radius: 4px; }
   .fundadora .saludo { font-size: 1.4rem; margin-bottom: 16px; }
+  .fundadora .botones { margin-top: 26px; }
+
+  /* Cierre */
+  .cierre { background: var(--chocolate); color: var(--crema); text-align: center; padding: 80px 0; }
+  .cierre h2 { color: #fff; font-size: 2.3rem; max-width: 760px; margin: 0 auto 14px; }
+  .cierre p { max-width: 620px; margin: 0 auto 30px; font-size: 1.05rem; }
 
   /* Contacto */
   .contacto-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 
-  footer { background: var(--chocolate); color: var(--crema); text-align: center; padding: 30px 24px; font-size: .95rem; }
-  footer .logo-pie { height: 70px; width: auto; margin: 0 auto 10px; }
+  footer { background: #4A342A; color: var(--crema); text-align: center; padding: 44px 24px 30px; font-size: .95rem; }
+  footer .logo-pie { height: 64px; width: auto; margin: 0 auto 10px; }
+  footer .lema { font-style: italic; margin-bottom: 18px; }
+  footer .pie-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin-bottom: 22px; }
+  footer .pie-links a { color: var(--crema); text-decoration: none; font-weight: 500; }
+  footer .pie-links a:hover { color: var(--arena); }
+  footer small { color: var(--taupe); font-size: .8rem; }
 
+  @media (max-width: 1240px) {
+    .menu-toggle { display: block; }
+    nav { flex-wrap: wrap; }
+    nav ul { display: none; flex-direction: column; align-items: flex-start; width: 100%; gap: 0; padding: 8px 0 14px; }
+    nav ul li { width: 100%; border-top: 1px solid rgba(244,238,232,.15); }
+    nav ul a.link { display: block; padding: 12px 0; font-size: 1.05rem; }
+    nav ul li.cta-li { border: 0; padding-top: 14px; }
+    header.abierto nav ul { display: flex; }
+    header.abierto .menu-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    header.abierto .menu-toggle span:nth-child(2) { opacity: 0; }
+    header.abierto .menu-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .logos { grid-template-columns: repeat(4, 1fr); }
+  }
   @media (max-width: 760px) {
-    section { padding: 52px 0; }
-    .oscuro:not(#numeros)::before, .claro::before, .crema::before { width: 110px; height: 30px; top: 14px; }
-    .brand img { height: 38px; }
+    body { font-size: 18px; }
+    section { padding: 60px 0; }
+    .brand img { height: 36px; }
     .dos-col { grid-template-columns: 1fr; gap: 28px; }
-    .hero h1 { font-size: 2.3rem; }
-    .hero-caja { padding: 26px; }
+    /* En el celular se ve la foto de Mara arriba y el texto abajo */
+    .hero { min-height: 0; padding: 0; display: block; background: var(--chocolate); }
+    .hero::before { display: none; }
+    .hero .wrap { padding: 0; display: block; }
+    .hero-foto { display: block; height: 300px; background: url('images/hero.jpg') 22% center/cover no-repeat; }
+    .hero-caja { max-width: none; padding: 34px 24px 44px; background: var(--chocolate); }
+    .hero h1 { font-size: 2.2rem; }
     .que-hacemos h2 { font-size: 2.2rem; }
-    h2 { font-size: 1.8rem; }
+    h2 { font-size: 1.85rem; }
+    .cierre h2 { font-size: 1.8rem; }
     .btn { width: 100%; text-align: center; }
     .btn.chico { width: auto; }
+    nav .btn.nav-cta { width: 100%; }
+    .logos { grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }
+    .logos img { max-width: 130px; max-height: 52px; }
+    .logos img.alto { max-height: 64px; }
+    .tres .foto { aspect-ratio: 4/3.4; }
   }
+  @media (min-width: 761px) { .hero-foto { display: none; } }
 </style>
 </head>
 <body>
 
-<header>
+<header id="cabecera">
   <nav>
-    <a class="brand" href="#inicio" aria-label="Potencia tu Comunicación">
+    <a class="brand" href="#inicio" aria-label="Potencia tu Comunicación, ir al inicio">
       <img src="images/logo-claro.png" alt="Potencia tu Comunicación">
     </a>
-    <ul>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul id="menu">
       <li><a class="link" href="#que-hacemos">Qué hacemos</a></li>
       <li><a class="link" href="#servicios">Servicios</a></li>
+      <li><a class="link" href="#capacitaciones-2027">Capacitaciones 2027</a></li>
       <li><a class="link" href="#programas">Programas</a></li>
-      <li><a class="link" href="#alianzas">Alianzas</a></li>
+      <li><a class="link" href="#clientes">Clientes</a></li>
       <li><a class="link" href="#fundadora">Mara</a></li>
       <li><a class="link" href="#contacto">Contacto</a></li>
+      <li class="cta-li"><a class="btn claro-lleno nav-cta" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a></li>
     </ul>
   </nav>
 </header>
@@ -167,11 +234,15 @@
 
   <!-- INICIO -->
   <section class="hero" id="inicio">
+    <div class="hero-foto" role="img" aria-label="Mara Benítez dando una charla a un equipo"></div>
     <div class="wrap">
       <div class="hero-caja">
-        <h1>Potencia tus Equipos</h1>
-        <p>Mejoramos la comunicación interna</p>
-        <a class="btn" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Solicitá una reunión</a>
+        <h1>Equipos que se comunican mejor, <em>rinden mejor.</em></h1>
+        <p>Bajamos la rotación y el estrés laboral con el Método Géminis: comunicación interna, liderazgo e Inteligencia Emocional Corporativa.</p>
+        <div class="botones">
+          <a class="btn claro-lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
+          <a class="link-flecha" href="#servicios">Ver servicios →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -183,7 +254,7 @@
       <div>
         <h2>Qué hacemos</h2>
         <p class="guion">— Mejoramos equipos</p>
-        <p>Bajamos la rotación, mejoramos la productividad y disminuimos el índice de estrés. Por medio de nuestra metodología Géminis, implementamos técnicas de comunicación e Inteligencia Emocional Corporativa. Como resultado integramos equipos distanciados y potenciamos a líderes con herramientas concretas.</p>
+        <p>Bajamos la rotación, mejoramos la productividad y disminuimos el índice de estrés. Por medio de nuestra metodología Géminis, implementamos técnicas de comunicación e Inteligencia Emocional Corporativa. Como resultado, integramos equipos distanciados y potenciamos a líderes con herramientas concretas.</p>
       </div>
     </div>
   </section>
@@ -191,23 +262,27 @@
   <!-- SERVICIOS -->
   <section class="claro" id="servicios">
     <div class="wrap">
+      <span class="antetitulo">Para empresas y líderes</span>
       <h2>Servicios</h2>
-      <p class="sub">que puedes llevar a tu espacio laboral</p>
+      <p class="sub">que podés llevar a tu espacio laboral</p>
       <div class="tres">
         <div>
-          <div class="foto"><img src="images/servicio-capacitaciones.jpg" alt="" onerror="this.style.display='none'"></div>
+          <div class="foto"><img src="images/servicio-capacitaciones.jpg" alt="Mara dando una capacitación" onerror="this.style.display='none'"></div>
           <h3>Capacitaciones</h3>
-          <p>A medida de la necesidad de las empresas y equipos</p>
+          <p>A medida de las necesidades de cada empresa y de cada equipo.</p>
+          <a class="link-flecha" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Pedir propuesta →</a>
         </div>
         <div>
-          <div class="foto"><img src="images/servicio-charlas.jpg" alt="" style="object-position: 20% center;" onerror="this.style.display='none'"></div>
+          <div class="foto"><img src="images/servicio-charlas.jpg" alt="Charla para un equipo de trabajo" style="object-position: 20% center;" onerror="this.style.display='none'"></div>
           <h3>Charlas y Talleres</h3>
-          <p>Abordando problemáticas que impactan y espacios para dar herramientas que refuercen</p>
+          <p>Encuentros sobre las problemáticas que más impactan en tu equipo, con herramientas para aplicar desde el día siguiente.</p>
+          <a class="link-flecha" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Pedir propuesta →</a>
         </div>
         <div>
-          <div class="foto"><img src="images/servicio-mentorias.jpg" alt="" onerror="this.style.display='none'"></div>
+          <div class="foto"><img src="images/servicio-mentorias.jpg" alt="Mara en una mentoría" onerror="this.style.display='none'"></div>
           <h3>Mentorías</h3>
-          <p>Te dieron un ascenso pero no sabes cómo llevar un equipo, esto es para vos</p>
+          <p>Te dieron un ascenso pero no sabés cómo llevar un equipo: esto es para vos.</p>
+          <a class="link-flecha" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Quiero una mentoría →</a>
         </div>
       </div>
     </div>
@@ -222,113 +297,154 @@
         <div class="pasos">
           <div class="paso">
             <h3>Analizamos la actualidad</h3>
-            <p>Antes de comenzar realizamos un diagnóstico, para evaluar la realidad</p>
+            <p>Antes de comenzar realizamos un diagnóstico para evaluar la realidad del equipo.</p>
           </div>
           <div class="paso">
             <h3>Método Géminis</h3>
-            <p>Selección de las herramientas más relevantes y que se adapten al contexto.</p>
+            <p>Seleccionamos las herramientas más relevantes y las adaptamos a tu contexto.</p>
           </div>
           <div class="paso">
-            <h3>Entrenamiento Continuo</h3>
-            <p>Una vez aplicadas las herramientas comenzamos con el entrenamiento constante para aplicar el método en el día a día</p>
+            <h3>Entrenamiento continuo</h3>
+            <p>Una vez aplicadas las herramientas, entrenamos de forma constante para que el método se sostenga en el día a día.</p>
           </div>
         </div>
-        <a class="btn chico" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Consultar</a>
+        <a class="btn claro-lleno chico" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Quiero un diagnóstico para mi equipo</a>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAMAS (NUEVO) -->
+  <!-- CAPACITACIONES 2027 -->
+  <section class="crema" id="capacitaciones-2027">
+    <div class="wrap">
+      <span class="antetitulo">Agenda 2027 · Próximamente</span>
+      <h2>5 capacitaciones con seguimiento</h2>
+      <p class="sub">Cinco programas para empresas, con acompañamiento después de cada encuentro para que el cambio se sostenga.</p>
+      <div class="capacitaciones">
+        <article class="capa"><span class="num">01</span><h3>Comunicación y Liderazgo</h3><span class="pronto">Próximamente</span></article>
+        <article class="capa"><span class="num">02</span><h3>Comunicación y Gestión de Conflictos</h3><span class="pronto">Próximamente</span></article>
+        <article class="capa"><span class="num">03</span><h3>Comunicación y Rotación de Equipos</h3><span class="pronto">Próximamente</span></article>
+        <article class="capa"><span class="num">04</span><h3>Comunicación y Estrés Laboral</h3><span class="pronto">Próximamente</span></article>
+        <article class="capa"><span class="num">05</span><h3>Inteligencia Emocional Corporativa</h3><span class="pronto">Próximamente</span></article>
+      </div>
+      <div class="reserva">
+        <p>Reservá tu lugar y te avisamos antes del lanzamiento.</p>
+        <a class="btn lleno" href="mailto:marissbez@gmail.com?subject=Reserva%20Capacitaciones%202027&body=Hola%20Mara%2C%20quiero%20reservar%20un%20lugar%20para%20mi%20equipo%20en%20las%20capacitaciones%202027.%0A%0AEmpresa%3A%0ACantidad%20de%20personas%3A%0ACapacitaci%C3%B3n%20que%20me%20interesa%3A%0A">Reservá un lugar para tu equipo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="oscuro" id="numeros">
+    <div class="wrap">
+      <div class="numeros">
+        <div class="numero"><strong>5</strong><span>países: Uruguay, España, Chile, México y Argentina</span></div>
+        <div class="numero"><strong>+200</strong><span>personas acompañadas y potenciadas</span></div>
+        <div class="numero"><strong>+3.200</strong><span>colaboradores en la compañía donde lideré el Área Corporativa</span></div>
+        <div class="numero"><strong>+13.600</strong><span>personas siguen @potenciatucomunicacio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMENDACIONES -->
+  <section class="crema" id="testimonios">
+    <div class="wrap">
+      <span class="antetitulo">Lo que dicen</span>
+      <h2>Recomendaciones</h2>
+      <p class="sub">Líderes y profesionales que ya trabajaron con nosotros.</p>
+      <div class="testimonios">
+        <figure class="testimonio">
+          <p>Algo que cambió mucho mi forma de liderar: empecé un proceso de mentoría con Mara (con su método Géminis) y la diferencia se nota todos los días. Hoy conecto mucho más con mi equipo, escucho distinto, comunico mejor y los resultados se reflejan en el clima, en la confianza y en el compromiso.</p>
+          <figcaption class="quien">Jose Fornett<span class="cargo">Ingeniero Industrial · Logística y Mejora Continua</span></figcaption>
+          <a class="original" href="images/testimonio-1.jpg" target="_blank" rel="noopener">Ver publicación original</a>
+        </figure>
+        <figure class="testimonio">
+          <p>Desde que empezamos a trabajar juntos, logré cambiar la forma en que me comunico con mi equipo: hoy hablo de manera mucho más cercana, escucho más, pregunto más y el clima se transformó por completo. Un antes y un después en mi liderazgo.</p>
+          <figcaption class="quien">Lucas<span class="cargo">Mentoría de liderazgo</span></figcaption>
+          <a class="original" href="images/testimonio-2.jpg" target="_blank" rel="noopener">Ver mensaje original</a>
+        </figure>
+        <figure class="testimonio">
+          <p>Excelente profesional, con una mente aguda y perspicaz. Proyecta las comunicaciones de nuestra marca con gran profesionalismo y generando excelentes resultados. Se ha convertido en una pieza indispensable de nuestro crecimiento.</p>
+          <figcaption class="quien">Fidel Zambrano De Armas<span class="cargo">Consultor Empresarial · Especialista en Gerencia y Finanzas</span></figcaption>
+          <a class="original" href="images/testimonio-3.jpg" target="_blank" rel="noopener">Ver recomendación original</a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES Y ALIANZAS -->
+  <section class="claro" id="clientes">
+    <div class="wrap">
+      <span class="antetitulo">Clientes</span>
+      <h2>Empresas que confían en nosotros</h2>
+      <p class="sub">y nos reconocen</p>
+      <!-- Logos en un solo color (chocolate). Para sumar uno: guardalo en images/logos/ y agregá una línea <img> -->
+      <div class="logos">
+        <img src="images/logos/punta-del-este.png" class="alto" alt="Municipio de Punta del Este">
+        <img src="images/logos/lead-for-good.png" alt="Lead for Good">
+        <img src="images/logos/box-garden.png" alt="Box Garden">
+        <img src="images/logos/patio-del-puerto.png" alt="Patio del Puerto">
+        <img src="images/logos/bonjour-tunessi.png" class="alto" alt="Bonjour Tunessi">
+        <img src="images/logos/el-dorado.png" alt="El Dorado">
+        <img src="images/logos/san-fernando.png" class="alto" alt="Mercado San Fernando">
+        <img src="images/logos/patagonia-run.png" alt="Patagonia Run">
+        <img src="images/logos/el-cruce.png" class="alto" alt="Saucony El Cruce">
+        <img src="images/logos/viasona.png" class="alto" alt="Viasono">
+      </div>
+
+      <h3 class="alianzas-titulo" id="alianzas">Alianzas estratégicas</h3>
+      <div class="tres">
+        <div>
+          <div class="foto"><img src="images/alianza-humand.jpg" alt="Somos parte del Humand Partner Program" onerror="this.style.display='none'"></div>
+          <h3>Humand Partner Program</h3>
+          <p>Ayudamos a las empresas a conectar con sus equipos.</p>
+        </div>
+        <div>
+          <div class="foto"><img src="images/alianza-doppler.jpg" alt="Somos parte de Doppler" onerror="this.style.display='none'"></div>
+          <h3>Doppler</h3>
+          <p>Beneficios en marketing digital para nuestra comunidad.</p>
+        </div>
+        <div>
+          <div class="foto"><img src="images/alianza-cem.jpg" alt="Somos socios de la Cámara Empresarial de Maldonado" onerror="this.style.display='none'"></div>
+          <h3>Cámara Empresarial de Maldonado</h3>
+          <p>Somos socios y ofrecemos beneficios a los socios de la CEM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS ONLINE -->
   <section class="crema" id="programas">
     <div class="wrap">
-      <h2>Programas</h2>
-      <p class="sub">para que empieces hoy, a tu ritmo</p>
+      <span class="antetitulo">Programas online</span>
+      <h2>¿Preferís empezar por tu cuenta?</h2>
+      <p class="sub">Programas para que avances a tu ritmo.</p>
       <div class="programas">
 
         <article class="programa">
           <span class="etiqueta">Líderes</span>
           <h3>Pack Liderazgo</h3>
           <p>Desarrollo de habilidades de comunicación en cuatro módulos: autodiagnóstico de estilo de comunicación, feedback sin fricción, conversaciones difíciles y comunicación bajo presión.</p>
-          <div class="precio">USD 89 – 97</div>
-          <div class="nota-llamada">Llamada inicial de 15 min</div>
-          <a class="btn lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá tu llamada</a>
+          <div class="estado">Próximamente · Versión 2027 actualizada</div>
+          <a class="btn borde" href="mailto:marissbez@gmail.com?subject=Avisame%3A%20Pack%20Liderazgo%202027">Quiero que me avisen</a>
         </article>
 
         <article class="programa">
           <span class="etiqueta">Ebook</span>
           <h3>Plan 41 Días</h3>
           <p>Basado en el Método Géminis, en tres bloques: diagnóstico, romper patrones y construir nuevos patrones.</p>
-          <!-- TODO: poner el precio y cambiar href="#" por el link de pago -->
-          <a class="btn lleno" href="#" target="_blank" rel="noopener">Comprar online</a>
+          <div class="estado">Próximamente · Versión 2027 actualizada</div>
+          <a class="btn borde" href="mailto:marissbez@gmail.com?subject=Avisame%3A%20Plan%2041%20D%C3%ADas%202027">Quiero que me avisen</a>
         </article>
 
         <article class="programa">
           <span class="etiqueta">7 días</span>
           <h3>Entrená tu mente, eliminá excusas</h3>
-          <p>Mini programa de 7 días.</p>
-          <!-- TODO: poner el precio y cambiar href="#" por el link de pago -->
-          <a class="btn lleno" href="#" target="_blank" rel="noopener">Comprar online</a>
+          <p>Mini programa de 7 días para pasar de la intención a la acción.</p>
+          <div class="precio">USD 5</div>
+          <!-- TODO: reemplazar el mailto por el link de pago automático (Mercado Pago, Hotmart, etc.) -->
+          <a class="btn lleno" href="mailto:marissbez@gmail.com?subject=Quiero%20el%20programa%20de%207%20d%C3%ADas">Lo quiero</a>
         </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- NÚMEROS (NUEVO) -->
-  <section class="oscuro" id="numeros">
-    <div class="wrap">
-      <div class="numeros">
-        <div class="numero"><strong>5</strong><span>países: Uruguay, España, Chile, México y Argentina</span></div>
-        <div class="numero"><strong>+200</strong><span>personas acompañadas y potenciadas</span></div>
-        <div class="numero"><strong>+3.200</strong><span>colaboradores en la empresa donde fui Gerenta del Área Corporativa</span></div>
-        <div class="numero"><strong>+13.600</strong><span>personas siguen @potenciatucomunicacio</span></div>
-      </div>
-      <!-- TODO: sumar tus propios números (empresas, personas capacitadas, talleres dictados) -->
-    </div>
-  </section>
-
-  <!-- TESTIMONIOS (NUEVO) -->
-  <section class="crema" id="testimonios">
-    <div class="wrap">
-      <h2>Recomendaciones</h2>
-      <p class="sub">&nbsp;</p>
-      <div class="testimonios">
-        <img src="images/testimonio-1.jpg" alt="Publicación de LinkedIn de Jose Fornett, ingeniero industrial, recomendando las mentorías de Mara y el Método Géminis">
-        <img src="images/testimonio-2.jpg" alt="Mensaje de WhatsApp de Lucas agradeciendo las mentorías y el cambio en su liderazgo">
-        <img src="images/testimonio-3.jpg" alt="Recomendación en LinkedIn de Fidel Zambrano De armas, consultor empresarial, cliente de Mara">
-      </div>
-    </div>
-  </section>
-
-  <!-- ALIANZAS -->
-  <section class="claro" id="alianzas">
-    <div class="wrap">
-      <h2>Alianzas estratégicas</h2>
-      <p class="sub">Y empresas que nos reconocen</p>
-      <div class="tres">
-        <div>
-          <div class="foto"><img src="images/alianza-humand.jpg" alt="Somos parte del Humand Partner Program" onerror="this.style.display='none'"></div>
-          <h3>Humand</h3>
-          <p>Ayudamos a las empresas a conectar</p>
-        </div>
-        <div>
-          <div class="foto"><img src="images/alianza-doppler.jpg" alt="Somos parte del Doppler" onerror="this.style.display='none'"></div>
-          <h3>Marketing Digital</h3>
-          <p>Beneficios para nuestra comunidad</p>
-        </div>
-        <div>
-          <div class="foto"><img src="images/alianza-cem.jpg" alt="Somos socios de la Cámara Empresarial de Maldonado" onerror="this.style.display='none'"></div>
-          <h3>Somos socios de CEM</h3>
-          <p>Beneficios para los socios de la CEM</p>
-        </div>
-      </div>
-      <!-- Logos de empresas: guardá cada uno en images/logos/ y agregá una línea <img> por logo -->
-      <div class="logos">
-        <img src="images/logos/viasona.png" alt="Viasona" onerror="this.style.display='none'">
-        <img src="images/logos/san-fernando.png" alt="San Fernando" onerror="this.style.display='none'">
-        <img src="images/logos/el-dorado.png" alt="El Dorado" onerror="this.style.display='none'">
-        <img src="images/logos/el-cruce.png" alt="Saucony El Cruce" onerror="this.style.display='none'">
-        <img src="images/logos/patagonia-run.png" alt="Patagonia Run" onerror="this.style.display='none'">
       </div>
     </div>
   </section>
@@ -337,14 +453,27 @@
   <section class="oscuro fundadora" id="fundadora">
     <div class="wrap dos-col">
       <div>
-        <h2>Fundadora</h2>
-        <p class="saludo">— Hola soy Mara —</p>
-        <p>Creo firmemente que la forma en que nos comunicamos transforma no solo los entornos de trabajo, sino también la vida cotidiana de las personas. Durante años he acompañado a líderes, equipos y profesionales a tender puentes, resolver conflictos con empatía y construir culturas donde el trabajo en equipo sea sinónimo de bienestar y claridad.</p>
+        <span class="antetitulo">Fundadora</span>
+        <h2>Hola, soy Mara</h2>
+        <p class="saludo">— Mara Benítez —</p>
+        <p>Creo firmemente que la forma en que nos comunicamos transforma no solo los entornos de trabajo, sino también la vida cotidiana de las personas. Durante años acompañé a líderes, equipos y profesionales a tender puentes, resolver conflictos con empatía y construir culturas donde el trabajo en equipo sea sinónimo de bienestar y claridad.</p>
         <p>Desde Potencia tu Comunicación, combino mi experiencia en comunicación corporativa, liderazgo y desarrollo personal para ayudar a que la gestión de personas sea más humana, estratégica y efectiva.</p>
         <p>Además, soy redactora del diario español Diario Business News.</p>
-        <a class="btn" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">Conóceme más</a>
+        <div class="botones">
+          <a class="btn claro-lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Trabajemos juntos</a>
+          <a class="link-flecha" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">Conoceme en LinkedIn →</a>
+        </div>
       </div>
       <div class="foto"><img src="images/mara.jpg" alt="Mara Benítez" onerror="this.style.display='none'"></div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="cierre">
+    <div class="wrap">
+      <h2>¿Tu equipo tiene rotación, conflictos o líderes desbordados?</h2>
+      <p>Hablemos. En una reunión breve vemos juntos qué está pasando y por dónde empezar.</p>
+      <a class="btn claro-lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
     </div>
   </section>
 
@@ -352,9 +481,12 @@
   <section class="crema" id="contacto">
     <div class="wrap">
       <h2>Contacto</h2>
+      <p>Escribinos o seguinos en redes.</p>
       <div class="contacto-links">
-        <!-- TODO: cuando esté el número nuevo, cambiar href="#" por https://wa.me/NUMERO (código de país + número, sin + ni espacios) -->
-        <a class="btn lleno" href="#" rel="noopener">WhatsApp</a>
+        <!-- TODO: cuando esté el número nuevo de WhatsApp Business, agregar:
+             <a class="btn lleno" href="https://wa.me/NUMERO" target="_blank" rel="noopener">WhatsApp</a>
+             (NUMERO = código de país + número, sin + ni espacios) -->
+        <a class="btn lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
         <a class="btn borde" href="mailto:marissbez@gmail.com">Email</a>
         <a class="btn borde" href="https://www.instagram.com/potenciatucomunicacio" target="_blank" rel="noopener">Instagram</a>
         <a class="btn borde" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">LinkedIn</a>
@@ -366,8 +498,34 @@
 
 <footer>
   <img class="logo-pie" src="images/logo-claro.png" alt="Potencia tu Comunicación">
-  Recordá que todo comunica
+  <p class="lema">Recordá que todo comunica</p>
+  <div class="pie-links">
+    <a href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Agendá una reunión</a>
+    <a href="mailto:marissbez@gmail.com">Email</a>
+    <a href="https://www.instagram.com/potenciatucomunicacio" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <small>© 2026 Potencia tu Comunicación · Mara Benítez</small>
 </footer>
+
+<script>
+  // Menú del celular: abrir/cerrar y cerrarlo al tocar una opción
+  (function () {
+    var header = document.getElementById('cabecera');
+    var boton = header.querySelector('.menu-toggle');
+    boton.addEventListener('click', function () {
+      var abierto = header.classList.toggle('abierto');
+      boton.setAttribute('aria-expanded', abierto);
+      boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    });
+    header.querySelectorAll('#menu a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        header.classList.remove('abierto');
+        boton.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
 
 </body>
 </html>
