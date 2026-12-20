@@ -674,7 +674,12 @@
       boton.disabled = true; boton.textContent = 'Enviando…';
       estado.className = 'form-estado'; estado.textContent = '';
       var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-      fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+      // Si el servicio no responde en 10 segundos, cortamos y pasamos al envío clásico (no queda girando)
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+      estado.textContent = 'Enviando tu consulta…';
+      fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(corte); return r; })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok || String(res.d.success) === 'false') throw new Error(res.d.message || 'error');
