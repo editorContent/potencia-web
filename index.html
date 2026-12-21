@@ -536,14 +536,15 @@
       </div>
       </div>
 
-      <!-- Formulario: lo envía FormSubmit (formsubmit.co) y llega a hola@potenciatucomunicacion.com.
-           La PRIMERA vez que alguien lo use, FormSubmit manda un mail de activación a esa casilla: hay que confirmarlo una sola vez. -->
-      <form class="form-consulta" id="form-consulta" action="https://formsubmit.co/1e8d5caca648b4462caa515cf0cf1680" method="POST">
+      <!-- Formulario: lo envía Web3Forms (web3forms.com) a la casilla con la que se creó la Access Key.
+           La Access Key no es secreta: está pensada para ir en el código de la página. -->
+      <form class="form-consulta" id="form-consulta" action="https://api.web3forms.com/submit" method="POST">
         <h3>Escribinos tu consulta</h3>
-        <input type="hidden" name="_subject" value="Nueva consulta desde potenciatucomunicacion.com">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://potenciatucomunicacion.com/#gracias">
-        <input type="text" name="_honey" class="campo-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="access_key" value="PEGAR_ACCESS_KEY">
+        <input type="hidden" name="subject" value="Nueva consulta desde potenciatucomunicacion.com">
+        <input type="hidden" name="from_name" value="Web Potencia tu Comunicación">
+        <input type="hidden" name="redirect" value="https://potenciatucomunicacion.com/#gracias">
+        <input type="checkbox" name="botcheck" class="campo-trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="campos-dos">
           <label>Nombre y apellido<input type="text" name="Nombre" required autocomplete="name"></label>
           <label>Tu mail<input type="email" name="email" required autocomplete="email"></label>
@@ -673,29 +674,26 @@
       e.preventDefault();
       boton.disabled = true; boton.textContent = 'Enviando…';
       estado.className = 'form-estado'; estado.textContent = '';
-      var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-      // Si el servicio no responde en 10 segundos, cortamos y pasamos al envío clásico (no queda girando)
+      // Asunto del mail con el motivo elegido, para identificar rápido cada consulta
+      form.querySelector('input[name="subject"]').value = 'Nueva consulta web: ' + (motivo.value || 'Consulta');
+      // Si el servicio no responde en 15 segundos, cortamos para que no quede girando
       var ctrl = window.AbortController ? new AbortController() : null;
-      var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+      var corte = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
       estado.textContent = 'Enviando tu consulta…';
-      fetch(url, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { clearTimeout(corte); return r; })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-        .then(function (res) {
-          if (!res.ok || String(res.d.success) === 'false') throw new Error(res.d.message || 'error');
+      fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { clearTimeout(corte); return r.json(); })
+        .then(function (d) {
+          if (!d || d.success !== true) throw new Error((d && d.message) || 'error');
           form.reset();
           estado.className = 'form-estado ok';
           estado.textContent = '¡Gracias! Recibimos tu consulta y te vamos a responder a la brevedad.';
         })
         .catch(function () {
-          // Si el envío en segundo plano falla, lo mandamos de la forma clásica:
-          // la persona pasa un momento por la página de FormSubmit y vuelve a la web con el mensaje de gracias.
-          try { HTMLFormElement.prototype.submit.call(form); return; } catch (err) {}
+          clearTimeout(corte);
           estado.className = 'form-estado error';
-          estado.innerHTML = 'No pudimos enviar tu consulta. Probá de nuevo o escribinos a <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>.';
-          boton.disabled = false; boton.textContent = 'Enviar consulta';
+          estado.innerHTML = 'No pudimos enviar tu consulta. Probá de nuevo en un momento o escribinos a <a href="mailto:hola@potenciatucomunicacion.com">hola@potenciatucomunicacion.com</a>.';
         })
-        .then(function () { if (!boton.disabled) return; boton.disabled = false; boton.textContent = 'Enviar consulta'; });
+        .then(function () { boton.disabled = false; boton.textContent = 'Enviar consulta'; });
     });
   })();
 </script>
