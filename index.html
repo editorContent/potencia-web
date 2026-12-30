@@ -156,6 +156,13 @@
   .fundadora .foto::after { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--arena); border-radius: 4px; opacity: .6; }
   .fundadora h2 { margin-bottom: 22px; }
   .fundadora .botones { margin-top: 26px; }
+  .formacion { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(217,200,184,.35); }
+  .formacion-titulo { display: block; font-size: .78rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--arena); margin-bottom: 14px; }
+  .formacion ul { list-style: none; display: grid; gap: 12px; }
+  .formacion li { position: relative; padding-left: 22px; line-height: 1.45; }
+  .formacion li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border: 1px solid var(--arena); transform: rotate(45deg); }
+  .formacion li strong { display: block; font-weight: 600; color: #fff; font-size: 1rem; }
+  .formacion li span { display: block; font-size: .88rem; color: var(--arena); margin-top: 2px; }
 
   /* Cierre */
   .cierre { background: var(--chocolate); color: var(--crema); text-align: center; padding: 80px 0; }
@@ -493,9 +500,16 @@
       <div>
         <span class="antetitulo">Fundadora</span>
         <h2>Hola, soy Mara</h2>
-        <p>Creo firmemente que la forma en que nos comunicamos transforma no solo los entornos de trabajo, sino también la vida cotidiana de las personas. Durante años acompañé a líderes, equipos y profesionales a tender puentes, resolver conflictos con empatía y construir culturas donde el trabajo en equipo sea sinónimo de bienestar y claridad.</p>
-        <p>Desde Potencia tu Comunicación, combino mi experiencia en comunicación corporativa, liderazgo y desarrollo personal para ayudar a que la gestión de personas sea más humana, estratégica y efectiva.</p>
-        <p>Además, soy redactora del diario español Diario Business News.</p>
+        <p>Soy Licenciada en Comunicación, con formación en Inteligencia Emocional Corporativa y Coaching Empresarial. Creo firmemente que la forma en que nos comunicamos transforma no solo los entornos de trabajo, sino también la vida cotidiana de las personas.</p>
+        <p>Durante años acompañé a líderes, equipos y profesionales a tender puentes, resolver conflictos con empatía y construir culturas donde el trabajo en equipo sea sinónimo de bienestar y claridad. Desde Potencia tu Comunicación, uno esa formación con mi experiencia en comunicación corporativa para que la gestión de personas sea más humana, estratégica y efectiva.</p>
+        <div class="formacion">
+          <span class="formacion-titulo">Formación</span>
+          <ul>
+            <li><strong>Licenciada en Comunicación</strong><span>UCA</span></li>
+            <li><strong>Posgrado en Inteligencia Emocional Corporativa</strong></li>
+            <li><strong>Coach Empresarial</strong><span>Universidad de Salamanca</span></li>
+          </ul>
+        </div>
         <div class="botones">
           <a class="btn claro-lleno" href="https://calendar.app.google/XSQCtViNwhdXSrus5" target="_blank" rel="noopener">Trabajemos juntos</a>
           <a class="link-flecha" href="https://www.linkedin.com/in/mara-benitez" target="_blank" rel="noopener">Conoceme en LinkedIn →</a>
