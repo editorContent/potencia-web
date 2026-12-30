@@ -41,7 +41,7 @@ Hablarle a Mara en español rioplatense (voseo), claro y sin tecnicismos.
 11. Fundadora: «Hola, soy Mara» (foto nueva `images/mara.jpg`, 4:5, más chica, con marco fino;
     sin repetir el nombre debajo del título).
     Bio con su formación y bloque «Formación»: Licenciada en Comunicación (UCA), Posgrado en Inteligencia
-    Emocional Corporativa, Coach Empresarial (Universidad de Salamanca). Se sacó lo de Diario Business News.
+    Emocional Corporativa (Universidad de Salamanca), Coach Empresarial (Universidad de Salamanca). Se sacó lo de Diario Business News.
 12. Cierre: «¿Tu equipo tiene rotación, conflictos o líderes desbordados?» + agenda.
 13. Contacto: mail escrito con botón «Copiar mail», botones (agenda, Instagram, LinkedIn) y **formulario**.
 14. Pie con links y ©.
